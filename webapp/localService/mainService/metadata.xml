@@ -1,0 +1,1271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="cds_zsales_reg_sd" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZSALES_REG_FINALType" sap:label="Sales Register Final" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="BillingDocument"/>
+                    <PropertyRef Name="BillingDocumentItem"/>
+                </Key>
+                <Property Name="BillingDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Billing Document"/>
+                <Property Name="BillingDocumentItem" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="Billing Document item" sap:quickinfo="Billing Item"/>
+                <Property Name="BillingDocumentItemText" Type="Edm.String" MaxLength="40" sap:label="Item Text" sap:quickinfo="Short Text for Sales Order Item"/>
+                <Property Name="BillingDocumentType" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Billing Doc. Type" sap:quickinfo="Billing Type"/>
+                <Property Name="ProductGroup" Type="Edm.String" MaxLength="9" sap:display-format="UpperCase" sap:label="Product Group"/>
+                <Property Name="MaterialGroupName" Type="Edm.String" MaxLength="20" sap:label="Material Group Name" sap:quickinfo="Material Group Description"/>
+                <Property Name="BillingQuantityUnit" Type="Edm.String" MaxLength="3" sap:label="Billing Quantity Unit" sap:quickinfo="Sales Unit" sap:semantics="unit-of-measure"/>
+                <Property Name="CreatedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Created By User" sap:quickinfo="Name of Person Responsible for Creating the Object"/>
+                <Property Name="ItemWeightUnit" Type="Edm.String" MaxLength="3" sap:label="Item Weight Unit" sap:quickinfo="Unit of Weight" sap:semantics="unit-of-measure"/>
+                <Property Name="ProfitCenter" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Profit Center"/>
+                <Property Name="Division" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Division"/>
+                <Property Name="DistributionChannel" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Distribution Channel"/>
+                <Property Name="DistributionChannelName" Type="Edm.String" MaxLength="20" sap:label="Distribution Channel Name" sap:quickinfo="Distribution Channel Description"/>
+                <Property Name="CompanyCode" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="SalesOffice" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Office"/>
+                <Property Name="TransactionCurrency" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Transaction Currency" sap:quickinfo="SD Document Currency" sap:semantics="currency-code"/>
+                <Property Name="ControllingArea" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Controlling Area"/>
+                <Property Name="TaxCode" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Tax Code" sap:quickinfo="Tax on Sales/Purchases Code"/>
+                <Property Name="SoldToParty" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Sold To Party" sap:quickinfo="Sold-to Party"/>
+                <Property Name="Product" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Product"/>
+                <Property Name="hsn_sac_code" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="HSN/SAC Code" sap:quickinfo="Control code for consumption taxes in foreign trade"/>
+                <Property Name="ean_code" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="EAN Code" sap:quickinfo="International Article Number (EAN/UPC)"/>
+                <Property Name="ProductDescription" Type="Edm.String" MaxLength="40" sap:label="Product Description" sap:quickinfo="Short Text for Sales Order Item"/>
+                <Property Name="SalesDocumentItemCategory" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Document Item Category"/>
+                <Property Name="sold_to_customer" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Sold to customer" sap:quickinfo="Customer Number"/>
+                <Property Name="sold_to_name1" Type="Edm.String" MaxLength="40" sap:label="Sold to name1" sap:quickinfo="Name 1"/>
+                <Property Name="sold_to_name2" Type="Edm.String" MaxLength="40" sap:label="Sold to name2"/>
+                <Property Name="sold_to_name3" Type="Edm.String" MaxLength="40" sap:label="Sold to name3"/>
+                <Property Name="sold_to_name4" Type="Edm.String" MaxLength="40" sap:label="Sold to name4"/>
+                <Property Name="sold_to_cityname" Type="Edm.String" MaxLength="40" sap:label="Sold to cityname"/>
+                <Property Name="sold_to_pin" Type="Edm.String" MaxLength="10" sap:label="Sold to pin"/>
+                <Property Name="sold_to_region" Type="Edm.String" MaxLength="3" sap:label="Sold to region"/>
+                <Property Name="sold_to_region_name" Type="Edm.String" MaxLength="20" sap:label="Sold to region name"/>
+                <Property Name="sold_to_gstin" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Sold to GSTIN" sap:quickinfo="VAT Registration Number"/>
+                <Property Name="sold_to_street_name" Type="Edm.String" MaxLength="60" sap:label="Sold to Street1" sap:quickinfo="Street"/>
+                <Property Name="sold_to_street_pre1" Type="Edm.String" MaxLength="40" sap:label="Sold to Street2" sap:quickinfo="Street 2"/>
+                <Property Name="sold_to_street_pre2" Type="Edm.String" MaxLength="40" sap:label="Sold to Street3" sap:quickinfo="Street 3"/>
+                <Property Name="sold_to_street_suf1" Type="Edm.String" MaxLength="40" sap:label="Sold to Street4" sap:quickinfo="Street 4"/>
+                <Property Name="sold_to_street_suf2" Type="Edm.String" MaxLength="40" sap:label="Sold to Street5" sap:quickinfo="Street 5"/>
+                <Property Name="TYPE" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Type" sap:quickinfo="Group Key"/>
+                <Property Name="LUT_NO" Type="Edm.String" MaxLength="25" sap:label="Lut No." sap:quickinfo="Train station"/>
+                <Property Name="ship_to_customer" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Ship to customer" sap:quickinfo="Customer Number"/>
+                <Property Name="ship_to_name1" Type="Edm.String" MaxLength="40" sap:label="Ship to name1" sap:quickinfo="Name 1"/>
+                <Property Name="ship_to_name2" Type="Edm.String" MaxLength="40" sap:label="Ship to name2"/>
+                <Property Name="ship_to_name3" Type="Edm.String" MaxLength="40" sap:label="Ship to name3"/>
+                <Property Name="ship_to_name4" Type="Edm.String" MaxLength="40" sap:label="Ship to name4"/>
+                <Property Name="ship_to_cityname" Type="Edm.String" MaxLength="40" sap:label="Ship to cityname"/>
+                <Property Name="ship_to_pin" Type="Edm.String" MaxLength="10" sap:label="Ship to pin"/>
+                <Property Name="ship_to_region" Type="Edm.String" MaxLength="3" sap:label="Ship to region"/>
+                <Property Name="ship_to_region_name" Type="Edm.String" MaxLength="20" sap:label="Ship to region name"/>
+                <Property Name="ship_to_gstin" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Ship to GSTIN" sap:quickinfo="VAT Registration Number"/>
+                <Property Name="ship_to_street_name" Type="Edm.String" MaxLength="60" sap:label="Ship to Street1" sap:quickinfo="Street"/>
+                <Property Name="ship_to_street_pre1" Type="Edm.String" MaxLength="40" sap:label="Ship to Street2" sap:quickinfo="Street 2"/>
+                <Property Name="ship_to_street_pre2" Type="Edm.String" MaxLength="40" sap:label="Ship to Street3" sap:quickinfo="Street 3"/>
+                <Property Name="ship_to_street_suf1" Type="Edm.String" MaxLength="40" sap:label="Ship to Street4" sap:quickinfo="Street 4"/>
+                <Property Name="ship_to_street_suf2" Type="Edm.String" MaxLength="40" sap:label="Ship to Street5" sap:quickinfo="Street 5"/>
+                <Property Name="Payer_to_customer" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Payer to customer" sap:quickinfo="Customer Number"/>
+                <Property Name="Payer_to_name1" Type="Edm.String" MaxLength="40" sap:label="Payer to name1" sap:quickinfo="Name 1"/>
+                <Property Name="Payer_to_name2" Type="Edm.String" MaxLength="40" sap:label="Payer to name2" sap:quickinfo="Name 2"/>
+                <Property Name="Payer_to_name3" Type="Edm.String" MaxLength="40" sap:label="Payer to name3" sap:quickinfo="Name 3"/>
+                <Property Name="Payer_to_name4" Type="Edm.String" MaxLength="40" sap:label="Payer to name4" sap:quickinfo="Name 4"/>
+                <Property Name="Payer_to_cityname" Type="Edm.String" MaxLength="35" sap:label="Payer to cityname" sap:quickinfo="City"/>
+                <Property Name="Payer_to_pin" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Payer to pin" sap:quickinfo="Postal Code"/>
+                <Property Name="Payer_to_region" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Payer to region" sap:quickinfo="Region (State, Province, County)"/>
+                <Property Name="Payer_to_region_name" Type="Edm.String" MaxLength="20" sap:label="Payer to region name" sap:quickinfo="Description"/>
+                <Property Name="Tax_Reg_no" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Tax Reg no" sap:quickinfo="VAT Registration Number"/>
+                <Property Name="CustomerAccountAssignmentGroup" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Customer Account Assignment Group" sap:quickinfo="Account Assignment Group for Customer"/>
+                <Property Name="MatlAccountAssignmentGroup" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Matl Account Assignment Group" sap:quickinfo="Account Assignment Group for Material"/>
+                <Property Name="SOLD_TO_AC_GROUP" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="SOLD TO A/C GROUP" sap:quickinfo="Customer Account Group"/>
+                <Property Name="Plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/>
+                <Property Name="plant_name" Type="Edm.String" MaxLength="40" sap:label="Plant name" sap:quickinfo="Name 1"/>
+                <Property Name="plant_city" Type="Edm.String" MaxLength="40" sap:label="Plant city" sap:quickinfo="City"/>
+                <Property Name="plant_gstin_no" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="Plant GSTIN No" sap:quickinfo="Tax Number 1"/>
+                <Property Name="plant_pin" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Plant pin" sap:quickinfo="City Postal Code"/>
+                <Property Name="plant_state" Type="Edm.String" MaxLength="20" sap:label="Plant State" sap:quickinfo="Description"/>
+                <Property Name="StorageLocation" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Storage Location"/>
+                <Property Name="StorageLocationName" Type="Edm.String" MaxLength="16" sap:label="Storage Location Name"/>
+                <Property Name="PLANT_PAN_NO" Type="Edm.String" MaxLength="11" sap:display-format="UpperCase" sap:label="Plant PAN No" sap:quickinfo="Tax Number 2"/>
+                <Property Name="delivery_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Delivery Date" sap:quickinfo="Last Changed On"/>
+                <Property Name="pgi_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="PGI Date" sap:quickinfo="Actual Goods Movement Date"/>
+                <Property Name="SAP_DOC_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="SAP DOC Date" sap:quickinfo="Actual Goods Movement Date"/>
+                <Property Name="e_way_bill_no" Type="Edm.String" MaxLength="12" sap:display-format="NonNegative" sap:label="E-Way Bill No." sap:quickinfo="eDocument India: eWayBill Number"/>
+                <Property Name="e_way_bill_dt" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="E-Way Bill Dt." sap:quickinfo="eDocument India: eWay Bill Creation Date"/>
+                <Property Name="e_way_inv_no" Type="Edm.String" MaxLength="64" sap:display-format="UpperCase" sap:label="E-Way Invc. No." sap:quickinfo="eDocument India eInvoice: Invoice Registration Number(IRN)"/>
+                <Property Name="e_way_inv_no_dt" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="E-Way Inv Dt." sap:quickinfo="eDocument India eInvoice: Acknowledgement Date"/>
+                <Property Name="E_invoice_IRN" Type="Edm.String" MaxLength="64" sap:display-format="UpperCase" sap:label="E-invoice IRN" sap:quickinfo="eDocument India eInvoice: Invoice Registration Number(IRN)"/>
+                <Property Name="Einvoice_ackn_no" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="E-invoice acknowledgement" sap:quickinfo="eDocument India eInvoice: Acknowledgement Number"/>
+                <Property Name="Einvoice_ackn_dt" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="E-invoice acknowledgement Date" sap:quickinfo="eDocument India eInvoice: Acknowledgement Date"/>
+                <Property Name="Einvoice_Cancelation_code" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="E-Invoice Cancelation Reson Code" sap:quickinfo="eDocument India eInvoice: Cancellation Reason Code"/>
+                <Property Name="Einvoice_Cancelation_dt" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="E-Inv. Cancellation Date" sap:quickinfo="eDocument India eInvoice: Cancellation Date"/>
+                <Property Name="Einvoice_Cancelation_remarks" Type="Edm.String" MaxLength="100" sap:label="E-inv. Cancellation Remarks" sap:quickinfo="eDocument India eInvoice: Cancellation Remarks"/>
+                <Property Name="Clearing_Status" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Clearing Status" sap:quickinfo="Clearing Status of Billing Document"/>
+                <Property Name="vet_County_Code" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="VET County Code" sap:quickinfo="Country/Region of Sales Tax ID Number"/>
+                <Property Name="Customer_Group" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Customer Group"/>
+                <Property Name="Dest_Country_Region" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Dest. Country Region" sap:quickinfo="Destination Country/Region"/>
+                <Property Name="Pricing_Date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Pricing Date" sap:quickinfo="Date for Pricing and Exchange Rate"/>
+                <Property Name="Incoterms" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Incoterms" sap:quickinfo="Incoterms (Part 1)"/>
+                <Property Name="Incoterms_Location_1" Type="Edm.String" MaxLength="70" sap:label="Incoterms Location 1"/>
+                <Property Name="Journal_Entry" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Journal Entry" sap:quickinfo="Document Number of an Accounting Document"/>
+                <Property Name="Posting_Status" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Posting Status" sap:quickinfo="Posting Status of Billing Document"/>
+                <Property Name="Pricing_Procedure" Type="Edm.String" MaxLength="6" sap:display-format="UpperCase" sap:label="Pricing Procedure" sap:quickinfo="Pricing Procedure in Pricing"/>
+                <Property Name="Terms_of_Payment" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Terms of Payment" sap:quickinfo="Key for Terms of Payment"/>
+                <Property Name="VAT_Registration_No" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="VAT Registration No." sap:quickinfo="Country/Region of Sales Tax ID Number"/>
+                <Property Name="UOM" Type="Edm.String" MaxLength="3" sap:label="UOM" sap:quickinfo="Base Unit of Measure" sap:semantics="unit-of-measure"/>
+                <Property Name="CASE_Config_UOM" Type="Edm.Decimal" Precision="5" Scale="0" sap:label="CASE Config. UOM" sap:quickinfo="Numerator for Conversion to Base Units of Measure"/>
+                <Property Name="Sales_Order_Qty" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="BaseUnit" sap:label="Sales Order Qty" sap:quickinfo="Committed Delivery Quantity in Order Quantity Unit"/>
+                <Property Name="Delivery_Qty" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="BaseUnit" sap:label="Delivery Qty."/>
+                <Property Name="inv_qty" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="BaseUnit" sap:label="Inv Qty"/>
+                <Property Name="Batch" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Batch" sap:quickinfo="Batch Number"/>
+                <Property Name="Batch_Mnf_Date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Batch Mnf Date" sap:quickinfo="Date of Manufacture"/>
+                <Property Name="Batch_Expiry_Date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Batch Expiry Date" sap:quickinfo="Shelf Life Expiration or Best-Before Date"/>
+                <Property Name="SD_MGRP1" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="SD MGRP1" sap:quickinfo="Material Group 1"/>
+                <Property Name="SD_MGRP2" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="SD MGRP2" sap:quickinfo="Material Group 2"/>
+                <Property Name="SD_MGRP3" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="SD MGRP3" sap:quickinfo="Material Group 3"/>
+                <Property Name="SD_MGRP4" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="SD MGRP4" sap:quickinfo="Material Group 4"/>
+                <Property Name="SD_MGRP5" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="SD MGRP5" sap:quickinfo="Material Group 5"/>
+                <Property Name="PGI_No" Type="Edm.String" MaxLength="10" sap:label="PGI No."/>
+                <Property Name="CancelledBillingDocument" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Cancelled Billing Document" sap:quickinfo="Number of canceled billing document"/>
+                <Property Name="BillingDocumentIsCancelled" Type="Edm.Boolean" sap:label="Billing Document Is Cancelled" sap:quickinfo="Billing document is canceled"/>
+                <Property Name="DocumentReferenceID" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="Document Reference ID" sap:quickinfo="Reference Document Number"/>
+                <Property Name="FiscalYear" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:label="Fiscal Year"/>
+                <Property Name="BillingDocumentDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Billing Document Date" sap:quickinfo="Billing Date"/>
+                <Property Name="CreationTime" Type="Edm.Time" Precision="0" sap:label="Billing Document Creation Time" sap:quickinfo="Entry time"/>
+                <Property Name="BillingCreationTime" Type="Edm.String" MaxLength="8" sap:label="Billing Creation Time"/>
+                <Property Name="SalesOrder" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Sales Order" sap:quickinfo="Sales Document"/>
+                <Property Name="SalesOrderItem" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Sales Order Item" sap:quickinfo="Sales Document Item"/>
+                <Property Name="SalesOrderItemText" Type="Edm.String" MaxLength="40" sap:label="Sales Order Item Text" sap:quickinfo="Short Text for Sales Order Item"/>
+                <Property Name="SalesOrderType" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Order Type" sap:quickinfo="Sales Document Type"/>
+                <Property Name="export_type" Type="Edm.String" MaxLength="18" sap:label="Export Type" sap:quickinfo="Assignment Number"/>
+                <Property Name="ReferenceSDDocument" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Forward Invoice No." sap:quickinfo="Document Number of Reference Document"/>
+                <Property Name="CreationDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="SO Creation Date" sap:quickinfo="Record Creation Date"/>
+                <Property Name="MaterialByCustomer" Type="Edm.String" MaxLength="35" sap:display-format="UpperCase" sap:label="Material By Customer" sap:quickinfo="Material Number Used by Customer"/>
+                <Property Name="PurchaseOrderByCustomer" Type="Edm.String" MaxLength="35" sap:label="Purchase Order By Customer" sap:quickinfo="Customer Reference"/>
+                <Property Name="CustomerPurchaseOrderDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Customer Purchase Order Date" sap:quickinfo="Customer Reference Date"/>
+                <Property Name="order_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Order Date" sap:quickinfo="Record Creation Date"/>
+                <Property Name="SalesOrganizationName" Type="Edm.String" MaxLength="20" sap:label="Sales Organization Name" sap:quickinfo="Sales Organization Description"/>
+                <Property Name="ProfitCenterName" Type="Edm.String" MaxLength="20" sap:label="Profit Center Name" sap:quickinfo="Description of Profit Center"/>
+                <Property Name="DivisionName" Type="Edm.String" MaxLength="20" sap:label="Division Name" sap:quickinfo="Division Description"/>
+                <Property Name="ProductOldID" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Product Old ID" sap:quickinfo="Old Product Number"/>
+                <Property Name="ProductType" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Product Type"/>
+                <Property Name="BaseUnit" Type="Edm.String" MaxLength="3" sap:label="Base Unit" sap:quickinfo="Base Unit of Measure" sap:semantics="unit-of-measure"/>
+                <Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Delivery Document" sap:quickinfo="Delivery"/>
+                <Property Name="DeliveryDocumentItem" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="Delivery Document Item" sap:quickinfo="Delivery Item"/>
+                <Property Name="ST" Type="Edm.String" MaxLength="3" sap:label="PC" sap:quickinfo="Base Unit of Measure" sap:semantics="unit-of-measure"/>
+                <Property Name="Shiping_bill" Type="Edm.String" MaxLength="35" sap:display-format="UpperCase" sap:label="Shipping Bill Number" sap:quickinfo="Bill of Lading"/>
+                <Property Name="MRP" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="MRP" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="Actual_Price" Type="Edm.Decimal" Precision="15" Scale="2" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Actual Price"/>
+                <Property Name="Taxable_value1" Type="Edm.Decimal" Precision="34" Scale="0" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Taxable Value1"/>
+                <Property Name="Qty_Discount_per" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Qty Discount Per" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="Dic_amt" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Dic Amt" sap:quickinfo="Condition Value"/>
+                <Property Name="Slab_Discount" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Slab Discount" sap:quickinfo="Condition Value"/>
+                <Property Name="Cash_dic_per" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Cash Dic. Per," sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="Cash_dic_Amt" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Cash Dic. Amt" sap:quickinfo="Condition Value"/>
+                <Property Name="Manual_Discount" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Manual Discount" sap:quickinfo="Condition Value"/>
+                <Property Name="Copy_Disc_B2C" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Copy Disc B2C" sap:quickinfo="Condition Value"/>
+                <Property Name="Discount_B2C" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Discount B2C" sap:quickinfo="Condition Value"/>
+                <Property Name="Dist_Margin_Dow_per" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Dist Margin Dow per" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="Dist_Margin_Dow" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Dist Margin Dow" sap:quickinfo="Condition Value"/>
+                <Property Name="Dist_Margin_up_per" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Dist Margin Up Per" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="Dist_Margin_up" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Dist Margin Up" sap:quickinfo="Condition Value"/>
+                <Property Name="Freight_Income_H" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Freight Income H" sap:quickinfo="Condition Value"/>
+                <Property Name="Freight_Income" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Freight Income" sap:quickinfo="Condition Value"/>
+                <Property Name="FG_Base_Price" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="FG Base Price" sap:quickinfo="Condition Value"/>
+                <Property Name="RM_PM_Only" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="RM PM Only" sap:quickinfo="Condition Value"/>
+                <Property Name="GST_Reversal_per" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="GST Reversal per" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="GST_Reversal" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="GST Reversal" sap:quickinfo="Condition Value"/>
+                <Property Name="Insurance_Income_Hea" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Insurance Income Hea" sap:quickinfo="Condition Value"/>
+                <Property Name="Insurance_Income" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Insurance Income" sap:quickinfo="Condition Value"/>
+                <Property Name="Material_Output_Tax" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Material Output Tax" sap:quickinfo="Condition Value"/>
+                <Property Name="Manual_Price_C" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Manual Price C," sap:quickinfo="Condition Value"/>
+                <Property Name="Manual_price" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Manual Price" sap:quickinfo="Condition Value"/>
+                <Property Name="Provisional_Discount" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Provisional Discount" sap:quickinfo="Condition Value"/>
+                <Property Name="Retail_Margin_M_Dow" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Retail Margin M Dow" sap:quickinfo="Condition Value"/>
+                <Property Name="Retail_Margin_M_Up" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Retail Margin M Up" sap:quickinfo="Condition Value"/>
+                <Property Name="Service_Output_Tax" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Service Output Tax" sap:quickinfo="Condition Value"/>
+                <Property Name="Selling_Price" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Selling Price" sap:quickinfo="Condition Value"/>
+                <Property Name="Base_Price" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Base Price" sap:quickinfo="Condition Value"/>
+                <Property Name="COGS_Price" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="COGS Price" sap:quickinfo="Condition Value"/>
+                <Property Name="Sample_Sale" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Sample Sale" sap:quickinfo="Condition Value"/>
+                <Property Name="FOC_Revenue_Revers" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="FOC Revenue Revers" sap:quickinfo="Condition Value"/>
+                <Property Name="FOC_GST_Expense_Transfer" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="FOC GST Expense Transfer" sap:quickinfo="Condition Value"/>
+                <Property Name="Packaging_Income" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Packaging Income" sap:quickinfo="Condition Value"/>
+                <Property Name="Packaging_Income_H" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Packaging Income H" sap:quickinfo="Condition Value"/>
+                <Property Name="CGST_RATE" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="CGST RATE" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="CGST" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="CGST" sap:quickinfo="Condition Value"/>
+                <Property Name="SGST_RATE" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="SGST RATE" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="SGST" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="SGST" sap:quickinfo="Condition Value"/>
+                <Property Name="IGST_RATE" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="IGST RATE" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="IGST" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="IGST" sap:quickinfo="Condition Value"/>
+                <Property Name="UGST_RATE" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="UGST RATE" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="UGST" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="UGST" sap:quickinfo="Condition Value"/>
+                <Property Name="TCS" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="TCS" sap:quickinfo="Condition Value"/>
+                <Property Name="cess_per" Type="Edm.Decimal" Precision="24" Scale="9" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="CESS %" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="cess_amt" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="CESS AMOUNT" sap:quickinfo="Condition Value"/>
+                <Property Name="TOTAL_TAXABLE_VALUE" Type="Edm.Decimal" Precision="34" Scale="0" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="TOTAL INVOICE VALUE"/>
+                <Property Name="Shipping_Charges" Type="Edm.Decimal" Precision="15" Scale="2" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Shipping Charges"/>
+                <Property Name="COD_Charges" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="COD Charges" sap:quickinfo="Condition Value"/>
+                <Property Name="Wrapping_Charges" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Wrapping Charges" sap:quickinfo="Condition Value"/>
+                <Property Name="Packing_Charges" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Packing Charges" sap:quickinfo="Condition Value"/>
+                <Property Name="Other_Charges" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="TransactionCurrency" sap:variable-scale="true" sap:label="Other Charges" sap:quickinfo="Condition Value"/>
+                <Property Name="Receiving_Storage_Location" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Receiving Storage Location" sap:quickinfo="Storage Location"/>
+                <Property Name="Purchase_order_no" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Purchase Order No" sap:quickinfo="Sales Document"/>
+                <Property Name="business_models" Type="Edm.String" MaxLength="3" sap:label="business models"/>
+                <Property Name="create_date_time" Type="Edm.String" MaxLength="14" sap:label="Invoice date and time"/>
+                <Property Name="Billing_Creation" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Billing Creation Date" sap:quickinfo="Record Creation Date"/>
+            </EntityType>
+            <EntityType Name="SAP__Currency" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CurrencyCode"/>
+                </Key>
+                <Property Name="CurrencyCode" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="Currency" sap:semantics="currency-code"/>
+                <Property Name="ISOCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="ISO Code"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="15" sap:label="Short Text"/>
+                <Property Name="DecimalPlaces" Type="Edm.Byte" Nullable="false" sap:label="Decimals"/>
+            </EntityType>
+            <EntityType Name="SAP__UnitOfMeasure" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="UnitCode"/>
+                </Key>
+                <Property Name="UnitCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Internal UoM" sap:semantics="unit-of-measure"/>
+                <Property Name="ISOCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="ISO Code"/>
+                <Property Name="ExternalCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Commercial"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Meas. Unit Text"/>
+                <Property Name="DecimalPlaces" Type="Edm.Int16" sap:label="Decimal Places"/>
+            </EntityType>
+            <EntityType Name="SAP__DocumentDescription" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID"/>
+                <Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="CreatedAt" Type="Edm.DateTime" Nullable="false" Precision="0" sap:label="Time Stamp"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="256"/>
+                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="256"/>
+                <NavigationProperty Name="Format" Relationship="cds_zsales_reg_sd.to_format" FromRole="FromRole_to_format" ToRole="ToRole_to_format"/>
+                <NavigationProperty Name="FileShare" Relationship="cds_zsales_reg_sd.to_fileshare" FromRole="FromRole_to_fileshare" ToRole="ToRole_to_fileshare"/>
+                <NavigationProperty Name="TableColumns" Relationship="cds_zsales_reg_sd.to_tablecolumns" FromRole="FromRole_to_tablecolumns" ToRole="ToRole_to_tablecolumns"/>
+                <NavigationProperty Name="CoverPage" Relationship="cds_zsales_reg_sd.to_coverpage" FromRole="FromRole_to_coverpage" ToRole="ToRole_to_coverpage"/>
+                <NavigationProperty Name="Signature" Relationship="cds_zsales_reg_sd.to_signature" FromRole="FromRole_to_signature" ToRole="ToRole_to_signature"/>
+                <NavigationProperty Name="PDFStandard" Relationship="cds_zsales_reg_sd.to_pdfstandard" FromRole="FromRole_to_pdfstandard" ToRole="ToRole_to_pdfstandard"/>
+                <NavigationProperty Name="Hierarchy" Relationship="cds_zsales_reg_sd.to_Hierarchy" FromRole="FromRole_to_Hierarchy" ToRole="ToRole_to_Hierarchy"/>
+                <NavigationProperty Name="Header" Relationship="cds_zsales_reg_sd.to_header" FromRole="FromRole_to_header" ToRole="ToRole_to_header"/>
+                <NavigationProperty Name="Footer" Relationship="cds_zsales_reg_sd.to_Footer" FromRole="FromRole_to_Footer" ToRole="ToRole_to_Footer"/>
+            </EntityType>
+            <EntityType Name="SAP__FileShare" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Repository" Type="Edm.String" Nullable="false" MaxLength="100" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Folder" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__Format" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="FitToPage" Type="cds_zsales_reg_sd.SAP__FitToPage" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FontSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Orientation" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PaperSize" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BorderSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarginSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FontName" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="Font Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Padding" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TextDirectionLayout" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__PDFStandard" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UsePDFAConformance" Type="Edm.Boolean" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DoEnableAccessibility" Type="Edm.Boolean" Nullable="false" sap:label="Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__TableColumns" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                    <PropertyRef Name="Name"/>
+                    <PropertyRef Name="Header"/>
+                </Key>
+                <Property Name="Format" Type="cds_zsales_reg_sd.SAP__TableColumnFormat" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Header" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HorizontalAlignment" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__CoverPage" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Title"/>
+                    <PropertyRef Name="Id"/>
+                    <PropertyRef Name="Name"/>
+                </Key>
+                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__Signature" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DoSign" Type="Edm.Boolean" Nullable="false" sap:label="Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Reason" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__Hierarchy" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DistanceFromRootElement" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DrillStateElement" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__PDFHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Right" Type="cds_zsales_reg_sd.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Left" Type="cds_zsales_reg_sd.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Center" Type="cds_zsales_reg_sd.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__PDFFooter" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Right" Type="cds_zsales_reg_sd.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Left" Type="cds_zsales_reg_sd.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Center" Type="cds_zsales_reg_sd.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__ValueHelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="VALUEHELP"/>
+                </Key>
+                <Property Name="VALUEHELP" Type="Edm.String" Nullable="false"/>
+                <Property Name="FIELD_VALUE" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="DESCRIPTION" Type="Edm.String"/>
+            </EntityType>
+            <ComplexType Name="SAP__FitToPage">
+                <Property Name="ErrorRecoveryBehavior" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Error behavior" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IsEnabled" Type="Edm.Boolean" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinimumFontSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="SAP__TableColumnFormat">
+                <Property Name="DisplayFormat" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IANATimezone" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IANATimezoneProperty" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="SAP__HeaderFooterField">
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <Association Name="to_format" sap:content-version="1">
+                <End Type="cds_zsales_reg_sd.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_format"/>
+                <End Type="cds_zsales_reg_sd.SAP__Format" Multiplicity="1" Role="ToRole_to_format"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_format">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_format">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_fileshare" sap:content-version="1">
+                <End Type="cds_zsales_reg_sd.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_fileshare"/>
+                <End Type="cds_zsales_reg_sd.SAP__FileShare" Multiplicity="1" Role="ToRole_to_fileshare"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_fileshare">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_fileshare">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_tablecolumns" sap:content-version="1">
+                <End Type="cds_zsales_reg_sd.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_tablecolumns"/>
+                <End Type="cds_zsales_reg_sd.SAP__TableColumns" Multiplicity="*" Role="ToRole_to_tablecolumns"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_tablecolumns">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_tablecolumns">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_coverpage" sap:content-version="1">
+                <End Type="cds_zsales_reg_sd.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_coverpage"/>
+                <End Type="cds_zsales_reg_sd.SAP__CoverPage" Multiplicity="*" Role="ToRole_to_coverpage"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_coverpage">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_coverpage">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_signature" sap:content-version="1">
+                <End Type="cds_zsales_reg_sd.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_signature"/>
+                <End Type="cds_zsales_reg_sd.SAP__Signature" Multiplicity="1" Role="ToRole_to_signature"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_signature">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_signature">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_pdfstandard" sap:content-version="1">
+                <End Type="cds_zsales_reg_sd.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_pdfstandard"/>
+                <End Type="cds_zsales_reg_sd.SAP__PDFStandard" Multiplicity="1" Role="ToRole_to_pdfstandard"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_pdfstandard">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_pdfstandard">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_Hierarchy" sap:content-version="1">
+                <End Type="cds_zsales_reg_sd.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_Hierarchy"/>
+                <End Type="cds_zsales_reg_sd.SAP__Hierarchy" Multiplicity="1" Role="ToRole_to_Hierarchy"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_Hierarchy">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_Hierarchy">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_header" sap:content-version="1">
+                <End Type="cds_zsales_reg_sd.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_header"/>
+                <End Type="cds_zsales_reg_sd.SAP__PDFHeader" Multiplicity="1" Role="ToRole_to_header"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_header">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_header">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_Footer" sap:content-version="1">
+                <End Type="cds_zsales_reg_sd.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_Footer"/>
+                <End Type="cds_zsales_reg_sd.SAP__PDFFooter" Multiplicity="1" Role="ToRole_to_Footer"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_Footer">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_Footer">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="cds_zsales_reg_sd_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx pdf">
+                <EntitySet Name="ZSALES_REG_FINAL" EntityType="cds_zsales_reg_sd.ZSALES_REG_FINALType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__FormatSet" EntityType="cds_zsales_reg_sd.SAP__Format" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__PDFStandardSet" EntityType="cds_zsales_reg_sd.SAP__PDFStandard" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__TableColumnsSet" EntityType="cds_zsales_reg_sd.SAP__TableColumns" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__CoverPageSet" EntityType="cds_zsales_reg_sd.SAP__CoverPage" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__SignatureSet" EntityType="cds_zsales_reg_sd.SAP__Signature" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__HierarchySet" EntityType="cds_zsales_reg_sd.SAP__Hierarchy" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__PDFHeaderSet" EntityType="cds_zsales_reg_sd.SAP__PDFHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__PDFFooterSet" EntityType="cds_zsales_reg_sd.SAP__PDFFooter" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__ValueHelpSet" EntityType="cds_zsales_reg_sd.SAP__ValueHelp" sap:content-version="1"/>
+                <EntitySet Name="SAP__Currencies" EntityType="cds_zsales_reg_sd.SAP__Currency" sap:content-version="1"/>
+                <EntitySet Name="SAP__UnitsOfMeasure" EntityType="cds_zsales_reg_sd.SAP__UnitOfMeasure" sap:content-version="1"/>
+                <EntitySet Name="SAP__MyDocumentDescriptions" EntityType="cds_zsales_reg_sd.SAP__DocumentDescription" sap:content-version="1"/>
+                <EntitySet Name="SAP__FileShareSet" EntityType="cds_zsales_reg_sd.SAP__FileShare" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="to_HierarchySet" Association="cds_zsales_reg_sd.to_Hierarchy" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_Hierarchy"/>
+                    <End EntitySet="SAP__HierarchySet" Role="ToRole_to_Hierarchy"/>
+                </AssociationSet>
+                <AssociationSet Name="to_tablecolumnsSet" Association="cds_zsales_reg_sd.to_tablecolumns" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_tablecolumns"/>
+                    <End EntitySet="SAP__TableColumnsSet" Role="ToRole_to_tablecolumns"/>
+                </AssociationSet>
+                <AssociationSet Name="to_headerSet" Association="cds_zsales_reg_sd.to_header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_header"/>
+                    <End EntitySet="SAP__PDFHeaderSet" Role="ToRole_to_header"/>
+                </AssociationSet>
+                <AssociationSet Name="to_FooterSet" Association="cds_zsales_reg_sd.to_Footer" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_Footer"/>
+                    <End EntitySet="SAP__PDFFooterSet" Role="ToRole_to_Footer"/>
+                </AssociationSet>
+                <AssociationSet Name="to_formatSet" Association="cds_zsales_reg_sd.to_format" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_format"/>
+                    <End EntitySet="SAP__FormatSet" Role="ToRole_to_format"/>
+                </AssociationSet>
+                <AssociationSet Name="to_fileshareSet" Association="cds_zsales_reg_sd.to_fileshare" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_fileshare"/>
+                    <End EntitySet="SAP__FileShareSet" Role="ToRole_to_fileshare"/>
+                </AssociationSet>
+                <AssociationSet Name="to_pdfstandardSet" Association="cds_zsales_reg_sd.to_pdfstandard" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_pdfstandard"/>
+                    <End EntitySet="SAP__PDFStandardSet" Role="ToRole_to_pdfstandard"/>
+                </AssociationSet>
+                <AssociationSet Name="to_signatureSet" Association="cds_zsales_reg_sd.to_signature" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_signature"/>
+                    <End EntitySet="SAP__SignatureSet" Role="ToRole_to_signature"/>
+                </AssociationSet>
+                <AssociationSet Name="to_coverpageSet" Association="cds_zsales_reg_sd.to_coverpage" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_coverpage"/>
+                    <End EntitySet="SAP__CoverPageSet" Role="ToRole_to_coverpage"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="cds_zsales_reg_sd.cds_zsales_reg_sd_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.cds_zsales_reg_sd_Entities/ZSALES_REG_FINAL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.cds_zsales_reg_sd_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Org.OData.Capabilities.V1.BatchSupport">
+                    <Record Type="Org.OData.Capabilities.V1.BatchSupportType">
+                        <PropertyValue Property="ReferencesAcrossChangeSetsSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.CurrencyCodes">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__Currencies"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.UnitsOfMeasure">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__UnitsOfMeasure"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="./$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="SAP__MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="IANATimezoneFormat" Bool="true"/>
+                        <PropertyValue Property="TextDirectionLayout" Bool="true"/>
+                        <PropertyValue Property="UploadToFileShare" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                        <PropertyValue Property="Treeview" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.SAP__DocumentDescription">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__MyDocumentDescriptions"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/CreationTime" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ERZET&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/GST_Reversal" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/MRP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ship_to_street_pre1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_STRSPP1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/BillingDocumentType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FKART&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Tax_Reg_no" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCEG&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/StorageLocation" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LGORT_D&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/BillingDocumentItemText" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ARKTX&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/DeliveryDocumentItem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=POSNR_VL&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/DistributionChannel" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VTWEG&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Incoterms_Location_1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=INCO2_L&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/IGST_RATE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SD_MGRP3" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MVGR3&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/MaterialByCustomer" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR_KU&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/BaseUnit" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MEINS&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/plant_pin" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_PSTCD1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/BillingQuantityUnit" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VRKME&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/IGST" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Dic_amt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ControllingArea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KOKRS&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SalesOrderItem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=POSNR_VA&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Wrapping_Charges" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/CGST_RATE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/CustomerAccountAssignmentGroup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KTGRD&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Shiping_bill" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BOLNR&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/sold_to_street_name" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_STREET&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/cess_per" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SGST_RATE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/COGS_Price" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/sold_to_name1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_NAME1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ship_to_customer" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/plant_name" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_NAME1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ship_to_street_name" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_STREET&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Selling_Price" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/CASE_Config_UOM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=CMD_BASE_UOM_CNVRSN_FCTR&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/PurchaseOrderByCustomer" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BSTKD&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SalesOrderType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AUART&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/COD_Charges" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/DeliveryDocument" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VBELN_VL&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Material_Output_Tax" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Customer_Group" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KDGRP&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Copy_Disc_B2C" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SOLD_TO_AC_GROUP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KTOKD&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Packing_Charges" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/BillingDocument" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VBELN_VF&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Dist_Margin_up_per" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Freight_Income" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ReferenceSDDocument" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VGBEL&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/sold_to_customer" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/RM_PM_Only" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/sold_to_street_pre1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_STRSPP1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Manual_Discount" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ship_to_name1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_NAME1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Manual_price" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/BillingDocumentItem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=POSNR_VF&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ean_code" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EAN11&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ship_to_street_suf1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_STRSPP3&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ProfitCenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRCTR&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SoldToParty" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNAG&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Payer_to_customer" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KUNNR&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Retail_Margin_M_Up" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Pricing_Procedure" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KALSMASD&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/vet_County_Code" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCEG_L&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/cess_amt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Provisional_Discount" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Qty_Discount_per" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/plant_city" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_CITY1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ItemWeightUnit" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GEWEI&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Cash_dic_Amt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Dist_Margin_up" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/FiscalYear" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=GJAHR&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Packaging_Income" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Other_Charges" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/DocumentReferenceID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=XBLNR_V1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/sold_to_street_suf1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_STRSPP3&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Sample_Sale" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SD_MGRP4" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MVGR4&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Product" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRODUCTNUMBER&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ship_to_street_pre2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_STRSPP2&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Purchase_order_no" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VBELN_VA&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ProductType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRODUCTTYPE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Insurance_Income_Hea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/UGST" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Plant" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WERKS_D&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SalesOrderItemText" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ARKTX&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/pgi_date" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WADAT_IST&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SAP_DOC_date" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WADAT_IST&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Payer_to_region" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=REGIO&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ST" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MEINS&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Slab_Discount" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Journal_Entry" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BELNR_D&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Packaging_Income_H" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Terms_of_Payment" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=DZTERM&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Dist_Margin_Dow" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/CompanyCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Pricing_Date" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRSDT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SalesOrder" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VBELN_VA&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SGST" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ship_to_gstin" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCEG&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/sold_to_street_pre2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_STRSPP2&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Dest_Country_Region" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LLAND&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ProductGroup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRODUCTGROUP&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/export_type" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ORDNR_V&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/sold_to_gstin" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCEG&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Retail_Margin_M_Dow" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/VAT_Registration_No" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCEG_L&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/FOC_GST_Expense_Transfer" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KONZS&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Discount_B2C" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/PLANT_PAN_NO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCD2&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/MatlAccountAssignmentGroup" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=KTGRM&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/FOC_Revenue_Revers" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Cash_dic_per" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Base_Price" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/UGST_RATE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/TCS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/sold_to_street_suf2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_LCTN&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Incoterms" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=INCO1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SalesOffice" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VKBUR&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ship_to_street_suf2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_LCTN&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/BillingDocumentDate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=FKDAT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Division" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SPART&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/CustomerPurchaseOrderDate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VDM_SD_CUSTOMER_REFERENCE_DATE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/GST_Reversal_per" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Dist_Margin_Dow_per" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_AMOUNT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Payer_to_pin" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PSTLZ&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Clearing_Status" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=CLRST&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Service_Output_Tax" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/CGST" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SD_MGRP2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MVGR2&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ProductDescription" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ARKTX&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Manual_Price_C" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Payer_to_name1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=AD_NAME1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/TransactionCurrency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WAERK&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/plant_gstin_no" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=STCD1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Batch" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=CHARG_D&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Payer_to_cityname" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ORT01_GP&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SD_MGRP1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MVGR1&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Freight_Income_H" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Batch_Expiry_Date" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFDAT&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/UOM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MEINS&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Insurance_Income" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/TaxCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MWSKZ&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/Posting_Status" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUCHK&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/ProductOldID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRODUCTOLDID&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/SD_MGRP5" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MVGR5&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/LUT_NO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BAHNS&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.ZSALES_REG_FINALType/FG_Base_Price" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VFPRC_ELEMENT_VALUE&amp;origin=XYW_100"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__Currency/CurrencyCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.Text" Path="Text"/>
+                <Annotation Term="SAP__common.UnitSpecificScale" Path="DecimalPlaces"/>
+                <Annotation Term="SAP__CodeList.StandardCode" Path="ISOCode"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__UnitOfMeasure/UnitCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.Text" Path="Text"/>
+                <Annotation Term="SAP__common.UnitSpecificScale" Path="DecimalPlaces"/>
+                <Annotation Term="SAP__CodeList.StandardCode" Path="ISOCode"/>
+                <Annotation Term="SAP__CodeList.ExternalCode" Path="ExternalCode"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__UnitOfMeasure" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.AlternateKeys">
+                    <Collection>
+                        <Record>
+                            <PropertyValue Property="Key">
+                                <Collection>
+                                    <Record>
+                                        <PropertyValue Property="Name" Path="ExternalCode"/>
+                                        <PropertyValue Property="Alias" String="ExternalCode"/>
+                                    </Record>
+                                </Collection>
+                            </PropertyValue>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__DocumentDescription/CreatedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.Computed"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__DocumentDescription/CreatedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.Computed"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__Format/TextDirectionLayout" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.Description" String="Setting the text direction-layout is supported"/>
+                <Annotation Term="SAP__core.LongDescription" String="PDF supports setting the text direction-layout (e.g. left-to-right or right-to-left) in the document description"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__DocumentDescription" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__capabilties.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilties.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilties.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilties.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Format/Orientation"/>
+                                    <PropertyValue Property="AllowedExpressions" String="Multivalue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Format/PaperSize"/>
+                                    <PropertyValue Property="AllowedExpressions" String="Multivalue"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__Format/FitToPage/ErrorRecoveryBehavior" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="../../../../SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27ErrorRecoveryBehaviour%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__Format/FontName" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27FontName%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__Format/PaperSize" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27PaperSize%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__PDFHeader/Left" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__PDFHeader/Right" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__PDFHeader/Center" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__PDFFooter/Left" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__PDFFooter/Right" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__PDFFooter/Center" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__TableColumns/Format/Display_Format" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27TableColumnFormat%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__FileShare" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27FileShare%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__Format/Orientation" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27FontName%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zsales_reg_sd.SAP__TableColumns/HorizontalAlignment" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HorizontalAlignment%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <atom:link rel="self" href="/sap/opu/odata/sap/ZSALES_RGE_BIN/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZSALES_RGE_BIN/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
